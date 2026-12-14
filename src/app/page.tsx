@@ -1,23 +1,46 @@
-export default function HomePage() {
+import { Review } from "@/lib/components/review";
+import { c, pending } from "@/lib/content";
+import { Path, Picture, Message, Mark, meta } from "@/lib/components/ui";
+export const metadata = meta("home");
+export default function Home() {
   return (
-    <div className="space-y-8">
-      <h1 className="text-4xl font-bold">
-        Welcome to Business Name
-      </h1>
-
-      <p className="text-lg text-gray-600">
-        Replace this section with a strong value proposition.
-      </p>
-
-      <div className="flex gap-4">
-        <button className="px-6 py-3 bg-black text-white rounded-md">
-          Primary Action
-        </button>
-
-        <button className="px-6 py-3 border rounded-md">
-          Secondary Action
-        </button>
-      </div>
-    </div>
-  )
+    <>
+      <section className="hero blue">
+        <div>
+          <h1>
+            {c.kind}
+            <br />
+            {c.love}
+          </h1>
+          <Mark />
+          <p>{c.intro}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Message />
+            <Path page="gallery" />
+          </div>
+        </div>
+        <div className="collage">
+          <Picture id="flag" priority />
+          <Picture id="portrait" priority />
+        </div>
+      </section>
+      <section className="preview">
+        <Picture id="wall" />
+        <div>
+          <h2>{c.island}</h2>
+          <Path page="gallery" />
+        </div>
+      </section>
+      <section className="red text-center">
+        <h2>{c.bio}</h2>
+        <p>“{c.prayer}”</p>
+        <Path page="about" />
+      </section>
+      <section className="row">
+        <h2>{c.movement}</h2>
+        <Path page="community" />
+      </section>
+      <Review notes={[pending.bio]} />
+    </>
+  );
 }

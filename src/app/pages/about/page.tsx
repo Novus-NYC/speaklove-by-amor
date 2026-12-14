@@ -1,10 +1,37 @@
-export default function AboutPage() {
+import { Review } from "@/lib/components/review";
+import { c, pending, pages } from "@/lib/content";
+import { Path, Picture, Mark, meta } from "@/lib/components/ui";
+export const metadata = meta("about");
+export default function Story() {
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">About</h1>
-      <p className="text-gray-600">
-        Replace this with the business story, mission, and key details.
-      </p>
-    </div>
-  )
+    <>
+      <section className="story">
+        <Picture id="portrait" priority />
+        <div>
+          <h1>{pages.about[0]}</h1>
+          <Mark />
+          <h3>{c.who}</h3>
+          <p>{c.history}</p>
+          <p>“{c.pride}”</p>
+        </div>
+      </section>
+      <section className="blue">
+        <h2>“{c.prayer}”</h2>
+        <p>“{c.island}”</p>
+        <Path page="gallery" />
+      </section>
+      <section className="row">
+        <h2>{c.movement}</h2>
+        <div>
+          <p>{c.origin}</p>
+          <p>“{c.change}”</p>
+          <p>
+            {c.kind} {c.love}
+          </p>
+          <Path page="community" />
+        </div>
+      </section>
+      <Review notes={[pending.mission, pending.family, pending.video]} />
+    </>
+  );
 }

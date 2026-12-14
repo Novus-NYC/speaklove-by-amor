@@ -1,62 +1,13 @@
-# Purpose
-This repository is the base template that should be used for all future businesses, including basic files such as navbar, footer, and other configs.
+# SpeakLove By Amor
 
-# Business Name
+Run npm ci and npm run dev locally. Run npm run build before delivery.
 
-Replace this README with business-specific details.
+## PHOTOS-PENDING
 
----
+Draft only. Obtain written permission from Cindy and verify ownership with The Big Apple Gazette for all Gazette photos. Replace with originals when cleared.
 
-## 🚀 Overview
+- gazette-cindy-portrait.jpg (Gazette portrait and tee)
+- gazette-pr-flag-painting-1.jpg (Gazette canvas)
+- gazette-pr-flag-painting-2.jpg (Gazette wall)
 
-Short description of the business and what this website is for.
-
-Example:
-"This website serves as the official online presence for [Business Name], showcasing services, contact information, and brand identity."
-
----
-
-## 🛠 Tech Stack
-
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- Hosted on Vercel
-
----
-
-## 📂 Project Structure
-
-- `src/app` → App Router (homepage, layout, globals)
-- `src/app/pages` → Site pages (About, Contact, etc.)
-- `src/lib/components` → Shared UI components (Navbar/Footer)
-- `public` → Static assets
-
----
-
-## 🧑‍💻 Development
-
-Install dependencies:
-
-```bash
-npm install
-npm install --save-dev @types/react
-```
-
-Run locally:
-
-```bash
-npm run dev
-```
-
----
-
-## ✏️ Customization Checklist
-
-- [ ] Replace Business Name in navbar + footer
-- [ ] Update metadata in `src/app/layout.tsx`
-- [ ] Replace homepage content (`src/app/page.tsx`)
-- [ ] Update About + Contact pages (`src/app/pages/*`)
-- [ ] Replace favicon + assets in `public/`
-- [ ] Update SEO metadata
-- [ ] (Optional) Update Novus credit link text / URL in the footer
+The name is typeset pending original artwork. Gallery headings describe the photos and are not official titles.
