@@ -22,13 +22,21 @@ export default function Viewer({
         onClick={() => {
           setLoaded(true);
           dialog.current?.showModal();
+          dialog.current?.querySelector("button")?.focus();
         }}
       >
         {children}
-        <span>{c.expand} ⤢</span>
+        <span>
+          {c.expand} <span aria-hidden="true">⤢</span>
+        </span>
       </button>
       <dialog
         className="viewer"
+        role="dialog"
+        aria-modal="true"
+        onKeyDown={(e) => {
+          if (e.key === "Tab") e.preventDefault();
+        }}
         aria-label={alt}
         ref={dialog}
         onClick={(e) => {
@@ -36,7 +44,7 @@ export default function Viewer({
         }}
       >
         <button onClick={() => dialog.current?.close()}>
-          {c.closePhoto} ×
+          {c.closePhoto} <span aria-hidden="true">×</span>
         </button>
         {loaded && (
           <Image

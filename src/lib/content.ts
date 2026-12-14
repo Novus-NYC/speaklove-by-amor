@@ -4,7 +4,7 @@ export const pages = {
     "Home",
     "Puerto Rican flag paintings, apparel and community work by Cindy “Amor” Bobé in New York City.",
   ],
-  about: [
+  story: [
     "Our Story",
     "Cindy “Amor” Bobé on growing up in Puerto Rico, painting and The SpeakLove Movement.",
   ],
@@ -22,7 +22,7 @@ export const pages = {
   ],
 };
 export const routes = Object.entries(pages).map(([k, [name]]) => [
-  k === "home" ? "/" : "/pages/" + k,
+  k === "home" ? "/" : "/" + k,
   name,
 ]);
 export const nav = {
@@ -39,24 +39,36 @@ export const links = {
 export const press = [
   [
     "https://thebigapplegazette.com/celebrating-puerto-rican-heritage-spotlight-on-local-artist-cindy-amor-bobe/",
-    "Celebrating Puerto Rican Heritage · June 7, 2024",
+    "Celebrating Puerto Rican Heritage: Artist Cindy “Amor” Bobé · June 7, 2024",
   ],
   [
     "https://thebigapplegazette.com/community-heroes-spotlight-cindy-bobes-of-speaklove/",
-    "Community Heroes · June 1, 2024",
+    "Community Heroes Spotlight: Cindy Bobé of SpeakLove · June 1, 2024",
   ],
 ];
 export const photos = {
+  light: [
+    "cindy-in-speaklove.jpg",
+    1345,
+    1690,
+    "Sunlight falls across Cindy’s face as she holds both hands up in her black SpeakLove hoodie",
+  ],
+  hoodie: [
+    "speaklove-hoodie.jpg",
+    960,
+    1706,
+    "Black SpeakLove pullover with white hand-drawn lettering laid out on a bed",
+  ],
   flag: [
     "gazette-pr-flag-painting-1.jpg",
-    4032,
-    3024,
+    2400,
+    1800,
     "Puerto Rican flag painted with raised red and blue marks and signed Amor",
   ],
   wall: [
     "gazette-pr-flag-painting-2.jpg",
-    3024,
-    4032,
+    1800,
+    2400,
     "Flag paintings on a dark blue wall beside a chalk heart",
   ],
   portrait: [
@@ -82,6 +94,7 @@ export const works: {
     text: "Look for the skyline in the stripes, handwritten messages on the canvases and a heart in chalk beside them.",
   },
   {
+    image: "hoodie",
     title: "SpeakLove hoodie",
     text: "A black pullover with white hand-drawn lettering across the chest.",
   },
@@ -113,25 +126,37 @@ export const c = {
   island: "Puerto Rico is not for sale.",
   change: "Be the change this world needs by spreading The SpeakLove Movement!",
   origin:
-    "Cindy started SpeakLove during the pandemic. She spent time listening to people facing hard times and bringing food and clothes to New Yorkers without homes. Today, SpeakLove By Amor is a family-owned business and ministry.",
+    "SpeakLove By Amor is a business and ministry. By November 2022, Cindy was already making sandwiches and putting together gift bags for New Yorkers in need. Today, her art and apparel help fund that work.",
   history:
-    "Cindy was born in Vineland, New Jersey, and grew up in Guaraguao, Guaynabo, Puerto Rico. Both her parents were born on the island. For Cindy, painting is a form of therapy.",
+    "Cindy was born in Vineland, New Jersey, and grew up in Guaraguao, Guaynabo, Puerto Rico. Both her parents were born on the island.",
   support: "Proceeds help people in need.",
-  help: "An early profile of Cindy describes the peanut butter and jelly sandwiches she made and the gift bags she packed with clothes and prayer notes. In 2024, The Big Apple Gazette described how she also handed out water and offered to pray with people.",
+  help: "Cindy has shared peanut butter and jelly sandwiches, water and gift bags with clothes and prayer notes. She’s also taken time to talk and pray with the people she meets.",
   quote:
     "the proceeds from my artwork go towards continuing my mission to help the needy.",
-  press: "In The Big Apple Gazette",
+  press: "As featured in The Big Apple Gazette",
   message: "Message me for merch!",
-  contact:
-    "For a painting, a piece of apparel or a question about community work, send Cindy a message on Instagram.",
+
   ask: "Ask about this piece",
   art: "Art & merchandise",
-  glory: "All Glory to God",
+  paintings: "Flag paintings",
+  merch: "Merchandise",
+  therapy: "For Cindy, painting is a form of therapy.",
+  hear: "Hear it from Cindy",
+  missionQuote:
+    "Through my Puerto Rican art, I aim to spread love and showcase my admiration for our amazing, beautiful, and magical island.",
+  supportAction:
+    "Ask Cindy about a flag painting or a piece of SpeakLove apparel. Proceeds help people in need.",
+  inquiry:
+    "Message Cindy on Instagram at @speakloveee. For artwork or apparel, tell her which piece caught your eye. For community questions, let her know how you’d like to help.",
+  helpTitle: "How to help",
+  missing: "Page not found",
+  missingText:
+    "This link may be old or mistyped. The gallery and Cindy are still a message away.",
 };
 export const pending = {
-  bio: "[ASK OWNER: full Instagram bio]",
-  mission: "[ASK OWNER: founding date and mission in your words]",
-  family: "[ASK OWNER: which relatives to credit and their preferred names]",
+  mission: "[ASK OWNER: exact founding date]",
+
+  family: "[ASK OWNER: confirm family ownership and preferred credits]",
   video: "[ASK OWNER: permission to embed the intro video]",
   art: "[ASK OWNER: available paintings, dimensions, photos and commissions]",
   merch: "[ASK OWNER: current merchandise, colors, sizes and photos]",
@@ -142,7 +167,18 @@ export const pending = {
   patrol:
     "[ASK OWNER: include Guardian Angels Brooklyn and “the Prayer Warrior”? Still active?]",
   bully: "[ASK OWNER: what does “Dont Bully!” involve?]",
-  contact: "[ASK OWNER: public email, phone and borough, if desired]",
 };
 
 export const labels = { skip: "Skip to content", review: "Owner review" };
+
+export const newTab = " (opens in a new tab)";
+
+export const heart =
+  "M6 28Q24 6 40 23T74 22T111 21T146 20Q164 6 185 22L203 38C175 6 198 1 205 16C221-7 232 12 203 38Q228 11 239 21T274 17";
+export const titles = {
+  home: "Puerto Rican flag paintings by Cindy Bobé",
+  story: "Cindy Bobé and The SpeakLove Movement",
+  gallery: "Puerto Rican flag art and apparel",
+  community: "Community work in New York City",
+  contact: "Message Cindy about artwork and apparel",
+};

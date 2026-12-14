@@ -1,5 +1,4 @@
-import { Review } from "@/lib/components/review";
-import { links, c, pending } from "@/lib/content";
+import { links, c } from "@/lib/content";
 import { Picture, Message, meta } from "@/lib/components/ui";
 export const metadata = meta("contact");
 export default function Contact() {
@@ -8,15 +7,14 @@ export default function Contact() {
       <section className="contact blue">
         <div>
           <h1>{c.message}</h1>
-          <p>{c.contact}</p>
+          <p>{c.inquiry}</p>
           <Message />
           <a className="path" href={links.youtube[0]}>
-            {links.youtube[1]} ↗
+            {links.youtube[1]} <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <Picture id="portrait" priority />
+        <Picture id="hoodie" priority />
       </section>
-      <Review notes={[pending.contact]} />
     </>
   );
 }

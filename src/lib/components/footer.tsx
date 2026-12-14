@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, routes, c, links } from "../content";
+import { newTab, brand, routes, c, links } from "../content";
 import { Message } from "./ui";
 export default function Footer() {
   return (
@@ -22,6 +22,7 @@ export default function Footer() {
         {Object.values(links).map(([url, text]) => (
           <a key={url} target="_blank" rel="noopener noreferrer" href={url}>
             {text}
+            <span className="sr-only">{newTab}</span>
           </a>
         ))}
       </div>

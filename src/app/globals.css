@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 :root {
+  --tilt-a: -3deg;
+  --tilt-b: 3deg;
+  --frame: clamp(5px, 0.7vw, 10px);
+  --shadow: 9px 12px;
+  --space: clamp(44px, 6.5vw, 110px);
+  --gap: clamp(20px, 3vw, 48px);
   --blue: #173dab;
   --paper: #fffaf1;
   --red: #bc2038;
@@ -13,9 +19,10 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    18px/1.48 "DM Sans Variable",
+    18px/1.48 var(--body),
     sans-serif;
 }
+/* Navigation */
 header {
   background: var(--paper);
   padding: 18px var(--pad);
@@ -59,9 +66,9 @@ h2,
 h3,
 .brand,
 strong {
-  font-family: "DynaPuff Variable", sans-serif;
+  font-family: var(--display), sans-serif;
   letter-spacing: -0.047em;
-  line-height: 1.04;
+  line-height: 1.09;
   font-weight: 600;
   text-wrap: balance;
 }
@@ -101,7 +108,7 @@ footer {
 }
 section,
 footer {
-  padding: 6.5vw var(--pad);
+  padding: var(--space) var(--pad);
 }
 h1 {
   font-size: min(9vw, 155px);
@@ -114,7 +121,7 @@ h3,
   font-size: clamp(34px, 3.2vw, 60px);
 }
 .row .lead {
-  font-family: "DynaPuff Variable", cursive;
+  font-family: var(--display), cursive;
   font-size: clamp(26px, 2.4vw, 40px);
   line-height: 1.15;
   color: var(--blue);
@@ -135,12 +142,12 @@ small {
 svg {
   width: 43%;
   margin: 12px 0 28px;
-  transform: rotate(-3deg);
+  transform: rotate(var(--tilt-a));
 }
+/* Homepage and shared layouts */
 .hero,
 .preview,
 .row,
-.work,
 .story,
 .contact,
 footer {
@@ -171,9 +178,9 @@ img {
   width: 100%;
   object-fit: cover;
 }
-.flag {
+.collage .flag {
   clip-path: polygon(10% 10.5%, 95% 10.8%, 88.5% 86%, 21% 94.5%);
-  transform: rotate(-5deg) scale(1.15);
+  transform: rotate(var(--tilt-a)) scale(1.15);
   filter: brightness(1.13) saturate(1.4);
 }
 .collage .portrait {
@@ -181,8 +188,8 @@ img {
   width: 42%;
   right: 1%;
   bottom: -24%;
-  border: 9px solid var(--paper);
-  transform: rotate(8deg);
+  border: var(--frame) solid var(--paper);
+  transform: rotate(var(--tilt-b));
 }
 .preview {
   padding-block: 0;
@@ -192,8 +199,8 @@ img {
 .preview .wall {
   height: clamp(370px, 43vw, 740px);
   object-position: center 40%;
-  transform: rotate(-3deg);
-  border: 10px solid var(--paper);
+  transform: rotate(var(--tilt-a));
+  border: var(--frame) solid var(--paper);
 }
 .path {
   margin-top: 18px;
@@ -203,7 +210,6 @@ img {
   margin-inline: auto;
 }
 .row,
-.work,
 .contact {
   grid-template-columns: 6fr 5fr;
 }
@@ -211,44 +217,7 @@ img {
   font-size: clamp(40px, 4.6vw, 90px);
   color: var(--red);
 }
-.row > .path {
-  justify-self: end;
-}
-.story img,
-.work img:not(.flag),
-.contact img {
-  transform: rotate(3deg);
-  box-shadow: 10px 12px var(--red);
-}
-.story svg {
-  color: var(--red);
-}
-.title {
-  padding-block: 4vw;
-  color: var(--blue);
-}
-.title h1 {
-  font-size: 8.6vw;
-}
-.reverse .enlarge {
-  order: 1;
-}
-.work .wall {
-  max-height: 50vw;
-}
-.work.red {
-  display: block;
-  text-align: center;
-}
-.work.red > * > * {
-  margin-inline: auto;
-}
-.contact {
-  grid-template-columns: 57% 1fr;
-}
-.contact h1 {
-  font-size: min(8vw, 140px);
-}
+/* Footer */
 footer {
   grid-template-columns: 2fr 1fr 1fr;
   align-items: start;
@@ -264,18 +233,6 @@ footer strong {
   .btn:hover,
   .path:hover {
     transform: translateY(-3px);
-  }
-  @supports (animation-timeline: view()) {
-    main section + section > div {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
-  @keyframes lift {
-    from {
-      translate: 0 18px;
-    }
   }
 }
 @media (max-width: 1050px) {
@@ -303,7 +260,6 @@ footer strong {
   }
   .hero,
   .row,
-  .work,
   .contact,
   .preview,
   .story,
@@ -312,7 +268,7 @@ footer strong {
     gap: 32px;
   }
   .hero {
-    padding-block: 40px 98px;
+    padding-block: 40px clamp(94px, 20vw, 160px);
     gap: 16px;
   }
   .hero h1 {
@@ -333,7 +289,7 @@ footer strong {
     margin: 16px 0;
   }
   .collage {
-    width: 93%;
+    width: 89%;
     margin: auto;
   }
   .collage .portrait {
@@ -343,44 +299,15 @@ footer strong {
     padding-bottom: 44px;
     padding-top: 32px;
   }
-  .preview .wall,
-  .work .wall {
+  .preview .wall {
     height: 80vw;
     max-height: none;
-  }
-  .row > .path {
-    justify-self: start;
-    margin-top: 0;
-  }
-  .reverse .enlarge {
-    order: 0;
-  }
-  .story img,
-  .work img:not(.flag),
-  .contact img {
-    width: 91%;
-    margin: auto;
-  }
-  .title {
-    padding-block: 32px;
-  }
-  .title h1 {
-    font-size: 13vw;
   }
   footer {
     gap: 20px;
   }
 }
-@media (max-width: 800px) {
-  .work .flag {
-    width: 90%;
-    margin: auto;
-  }
-  .collage {
-    width: 89%;
-  }
-}
-
+/* Accessibility and draft notes */
 .skip {
   position: fixed;
   top: 8px;
@@ -425,16 +352,18 @@ body:has(dialog[open]) {
   .review,
   header,
   footer,
-  .skip {
+  /* Accessibility and draft notes */
+.skip {
     display: none;
   }
 }
+/* Full photo viewer */
 .enlarge {
   width: 100%;
   position: relative;
   cursor: zoom-in;
 }
-.enlarge span {
+.enlarge > span {
   position: absolute;
   bottom: 3%;
   right: 3%;
@@ -444,7 +373,7 @@ body:has(dialog[open]) {
   border-radius: 8px;
   font-size: 15px;
 }
-.enlarge:hover span {
+.enlarge:hover > span {
   background: var(--blue);
 }
 .viewer {
@@ -458,7 +387,7 @@ body:has(dialog[open]) {
 .viewer::backdrop {
   background: #10111ce8;
 }
-.work .viewer img:not(.flag) {
+.viewer img {
   transform: none;
   box-shadow: none;
   object-fit: contain;
@@ -470,4 +399,319 @@ body:has(dialog[open]) {
 .hero .path {
   margin: 0;
   font-size: 18px;
+}
+
+/* Keyboard and dialog controls */
+a,
+button {
+  min-width: 44px;
+}
+.toggle,
+dialog button {
+  gap: 6px;
+}
+.toggle svg {
+  width: 20px;
+  margin: 0;
+  transform: none;
+}
+:is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff;
+}
+main:focus {
+  outline: none;
+}
+footer {
+  padding-block: clamp(32px, 3vw, 54px);
+  gap: 3vw;
+}
+
+.review b {
+  font-size: 14px;
+}
+/* Hand-lettered line */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome svg path {
+    stroke-dasharray: 1;
+    animation: draw 0.9s ease-out;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+.btn,
+.path {
+  gap: 8px;
+}
+.hero p {
+  max-width: 36ch;
+}
+.missing svg {
+  width: min(440px, 75vw);
+}
+/* Cindy's story and outreach */
+.story,
+.feature {
+  grid-template-columns: 1.2fr 1fr;
+}
+.story svg {
+  color: var(--red);
+}
+.story .light,
+.contact .hoodie,
+.enlarge img {
+  border: var(--frame) solid var(--paper);
+  transform: rotate(var(--tilt-b));
+  box-shadow: var(--shadow) var(--red);
+}
+.story .light {
+  max-width: 505px;
+  margin: auto;
+}
+blockquote {
+  font:
+    600 clamp(42px, 5.6vw, 95px)/1.12 "DynaPuff Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  max-width: 23ch;
+  text-wrap: balance;
+}
+.story blockquote {
+  font-size: clamp(32px, 3.3vw, 54px);
+  color: var(--blue);
+  margin-top: var(--gap);
+}
+.prayer p {
+  margin-top: 0;
+}
+.row .path {
+  font-size: 18px;
+}
+.outreach {
+  display: grid;
+  grid-template-columns: 1fr 0.78fr;
+  align-items: center;
+  column-gap: var(--gap);
+}
+.outreach h1 {
+  grid-row: 1;
+  grid-column: 1;
+  font-size: min(8vw, 138px);
+}
+.outreach svg {
+  grid-column: 1;
+  grid-row: 2;
+  width: 78%;
+  margin: 0;
+}
+.outreach p {
+  margin: 0 0 18px;
+  grid-row: 1;
+  grid-column: 2;
+}
+.outreach .btn {
+  grid-column: 2;
+}
+.quote {
+  color: var(--red);
+}
+.quote p {
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.feature,
+.closing {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+}
+.feature a {
+  border-top: 2px solid;
+  padding: 18px 0;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+.feature h2 {
+  max-width: 17ch;
+}
+.contact {
+  grid-template-columns: 1.45fr 1fr;
+}
+.contact .hoodie {
+  aspect-ratio: 1.1;
+  object-position: 50% 34%;
+  transform: rotate(var(--tilt-a));
+}
+.contact h1 {
+  font-size: min(8vw, 142px);
+}
+/* Salon wall */
+.exhibition h1 {
+  font-size: min(8.6vw, 142px);
+}
+.exhibition h2 {
+  font:
+    700 clamp(22px, 2.2vw, 38px)/1.25 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0;
+  margin: var(--gap) 0;
+}
+.collection {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 7vw;
+  align-items: start;
+}
+.collection .flag {
+  margin-top: 14%;
+}
+.collection .wall img {
+  aspect-ratio: 1;
+  object-position: 50% 32%;
+  transform: rotate(var(--tilt-a));
+}
+.enlarge img {
+  filter: brightness(1.1) saturate(1.16);
+}
+.enlarge > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.enlarge:focus-visible {
+  outline-offset: 18px;
+}
+article h3 {
+  margin-top: calc(var(--gap) + 16px);
+}
+article p {
+  font-size: clamp(17px, 1.3vw, 21px);
+  max-width: 38ch;
+  margin: 16px 0 24px;
+}
+.merch > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.86fr;
+  align-items: start;
+  gap: 4vw;
+  margin-top: var(--space);
+}
+.merch .hoodie img {
+  aspect-ratio: 0.83;
+  object-position: 50% 35%;
+  transform: rotate(var(--tilt-a));
+  box-shadow: var(--shadow) var(--blue);
+}
+.merch .portrait {
+  margin-top: 12%;
+}
+.bags {
+  padding: var(--gap);
+  color: var(--paper);
+  background: var(--ink);
+  transform: rotate(var(--tilt-a));
+  box-shadow: var(--shadow) var(--blue);
+}
+.bags svg {
+  margin: 0;
+  width: 100%;
+}
+.bags .btn {
+  background: var(--paper);
+  color: var(--ink);
+}
+.closing {
+  grid-template-columns: 1fr auto;
+}
+.closing p {
+  margin-bottom: 0;
+}
+@media (max-width: 1100px) {
+  .merch > div {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space);
+  }
+  .bags {
+    grid-column: 1/-1;
+    transform: none;
+  }
+  .bags h3 {
+    margin-top: 0;
+  }
+  .bags svg {
+    float: right;
+    width: 32%;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --tilt-a: -1.6deg;
+    --tilt-b: 1.8deg;
+    --shadow: 5px 7px;
+  }
+  .story,
+  .feature,
+  .outreach,
+  .collection,
+  .merch > div,
+  .closing,
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap);
+  }
+  .story .light,
+  .contact .hoodie,
+  .enlarge {
+    width: 94%;
+    margin: 12px auto;
+  }
+  .outreach h1 {
+    font-size: 13.6vw;
+  }
+  .outreach svg {
+    margin: 0 0 12px;
+  }
+  .contact h1 {
+    font-size: 14vw;
+  }
+  .exhibition h1 {
+    font-size: 14vw;
+  }
+  .collection .flag,
+  .merch .portrait {
+    margin-top: var(--space);
+  }
+  .bags {
+    margin: var(--space) 0 0;
+    padding: 28px;
+  }
+  .bags svg {
+    float: none;
+    width: 55%;
+    margin-bottom: 20px;
+  }
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 8px;
+  }
+  footer > div:first-child {
+    grid-column: 1/-1;
+  }
+  footer a {
+    font-size: 16px;
+  }
+  .collage {
+    margin-inline: auto;
+  }
 }

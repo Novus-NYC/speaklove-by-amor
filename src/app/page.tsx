@@ -1,11 +1,10 @@
-import { Review } from "@/lib/components/review";
-import { c, pending } from "@/lib/content";
+import { c } from "@/lib/content";
 import { Path, Picture, Message, Mark, meta } from "@/lib/components/ui";
 export const metadata = meta("home");
 export default function Home() {
   return (
     <>
-      <section className="hero blue">
+      <section className="hero blue welcome">
         <div>
           <h1>
             {c.kind}
@@ -21,7 +20,11 @@ export default function Home() {
         </div>
         <div className="collage">
           <Picture id="flag" priority />
-          <Picture id="portrait" priority />
+          <Picture
+            id="portrait"
+            sizes="(max-width:800px) 34vw, 18vw"
+            priority
+          />
         </div>
       </section>
       <section className="preview">
@@ -34,7 +37,7 @@ export default function Home() {
       <section className="red text-center">
         <h2>{c.bio}</h2>
         <p>“{c.prayer}”</p>
-        <Path page="about" />
+        <Path page="story" />
       </section>
       <section className="row">
         <h2>{c.movement}</h2>
@@ -44,7 +47,6 @@ export default function Home() {
           <Path page="community" />
         </div>
       </section>
-      <Review notes={[pending.bio]} />
     </>
   );
 }
