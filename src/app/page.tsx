@@ -38,7 +38,11 @@ export default function Home() {
       </section>
       <section className="row">
         <h2>{c.movement}</h2>
-        <Path page="community" />
+        <div>
+          <p className="lead">“{c.change}”</p>
+          <p>{c.support}</p>
+          <Path page="community" />
+        </div>
       </section>
       <Review notes={[pending.bio]} />
     </>

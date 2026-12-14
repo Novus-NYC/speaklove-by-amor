@@ -10,7 +10,7 @@ export default function Story() {
         <div>
           <h1>{pages.about[0]}</h1>
           <Mark />
-          <h3>{c.who}</h3>
+          <h2 className="h3">{c.who}</h2>
           <p>{c.history}</p>
           <p>“{c.pride}”</p>
         </div>
